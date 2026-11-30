@@ -1,0 +1,10 @@
+{
+ "version": "1.3.0",
+ "fecha": "2026-11-29",
+ "cambios": [
+  "Botón azul «Actualizar» dentro de la app cuando hay versión nueva (no toca tus datos)",
+  "Pilas de tarimas mezcladas: cada tipo o proveedor con su propio color",
+  "Embarque solo desde el piso de trabajo; proveedor en tarimas; SKU en lugar de OP",
+  "Gráfica de ingresos por producto e insumo; buscador tipo Google; tutorial profesional"
+ ]
+}
