@@ -4,11 +4,11 @@ window.NUBE_CFG = {
   cliente: "SOLAVE",
   equipos: 3, // máximo de equipos conectados a la vez
   firebase: {
-    apiKey: "PEGA_AQUI",
-    authDomain: "PEGA_AQUI",
-    projectId: "PEGA_AQUI",
-    storageBucket: "PEGA_AQUI",
-    messagingSenderId: "PEGA_AQUI",
-    appId: "PEGA_AQUI"
+    apiKey: "AIzaSyCP6D0bdkYc4Ng5Y0lcMIIHSXSYSEIgq_Y",
+    authDomain: "almacengs-477cc.firebaseapp.com",
+    projectId: "almacengs-477cc",
+    storageBucket: "almacengs-477cc.firebasestorage.app",
+    messagingSenderId: "1033921932540",
+    appId: "1:1033921932540:web:bd4f2ca28c5720b661fb79"
   }
 };
