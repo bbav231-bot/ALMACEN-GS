@@ -1,5 +1,5 @@
 // Almacén 3D — service worker. Cambia VERSION en cada entrega para que los equipos detecten la actualización.
-const VERSION='1.3.3',CORE_CACHE='a3d-core-'+VERSION,LIB_CACHE='a3d-libs';
+const VERSION='1.5.2',CORE_CACHE='a3d-core-'+VERSION,LIB_CACHE='a3d-libs';
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','version.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CORE_CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CORE_CACHE&&k!==LIB_CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

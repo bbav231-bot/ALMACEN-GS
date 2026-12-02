@@ -1,11 +1,7 @@
 {
- "version": "1.3.3",
- "fecha": "2026-11-30",
+ "version": "1.5.2",
+ "fecha": "2026-12-02",
  "cambios": [
-  "Letras de los racks corregidas: la A queda junto al pasillo de trabajo y avanzan hacia los otros pasillos",
-  "«Empezar de cero» ahora pide la contraseña del administrador y solo puede usarse una vez",
-  "Tarimas vacías se pueden guardar en otros espacios (nunca en racks), con confirmación",
-  "Botones de cerrar resaltados en rojo",
-  "Las ventanas se cierran solas al mover, acercar o tocar el 3D o al buscar"
+  "Espacios libres: la tabla de columnas ahora va de derecha a izquierda (A a la derecha, junto al pasillo de trabajo), igual que los racks en 3D"
  ]
 }
