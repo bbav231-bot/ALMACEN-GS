@@ -68,6 +68,7 @@ footer{border-top:1px solid var(--ln);padding:26px 0;color:var(--mu);font-size:1
   <div class="row">
    <button class="btn" id="bInst">⬇ Descargar e Instalar en Tablet</button>
    <a class="btn sec" id="bApk" href="Almacen3D.apk" download>🤖 Android (.apk)</a>
+   <button class="btn sec" id="bFile">💾 Descargar archivo de la app</button>
   </div>
   <p class="note"><a href="index.html">Abrir la aplicación ahora</a> (también se puede instalar desde ahí con el menú ⋮ → Instalar aplicación).</p><p class="note" id="nInst">Abre esta página desde la tableta para instalar.</p>
  </div>
@@ -161,6 +162,10 @@ if(typeof module!='undefined')module.exports={qrMake,qrSVG};
 
 /*Historial: se completa con version.json del servidor (la primera línea es la versión vigente)*/
 const HIST=[
+ {v:'1.8.1',d:'2026-12-03',t:["Seguridad de la nube: cada equipo entra a Firebase con una cuenta de correo y contraseña del negocio (se captura una vez en Nube y licencia > Cuenta de la nube); con las reglas nuevas, quien solo tenga la configuración pública ya no puede leer ni escribir datos", "Si la contraseña de la cuenta es incorrecta, la app avisa y no cae al acceso anónimo"]},
+ {v:'1.8.0',d:'2026-12-02',t:["Historial del año: cada movimiento y un corte diario de inventario se guardan en la tableta sin el tope de 5 MB; en Respaldos bajas por año el resumen por mes, el inventario de cierre de cada mes y la bitácora completa (CSV para Excel)", "Respaldos: puntos de restauración automáticos (al cerrar sesión, antes de actualizar, restaurar, importar o vaciar) y aviso con punto de restauración si el inventario baja más de 30 % de golpe, aunque el cambio llegue de la nube", "Seguridad: las acciones sensibles piden contraseña y motivo (error de captura, pallet dañado, cambio de orden, ajuste, otro) y quedan en la bitácora con quién autorizó", "Completar órdenes: carga de hasta 120 pallets de golpe, búsqueda por PO, lote, cliente o producto; Insumos y Tarimas con lote por fecha editable y cantidades rápidas (insumos 1–40, tarimas hasta 300)", "Panel inferior solo al tocar un pallet o un lugar vacío; al elegir un lugar libre baja directo a confirmar; al terminar cada alta se muestra en 3D cómo quedó", "Tutorial reescrito para el flujo nuevo; la bitácora se limita a las últimas 2,000 entradas en la copia rápida (el historial completo queda en el historial del año)", "Página de descargas: botón «Descargar archivo de la app» (descarga directa, sin menú de tres puntos)"]},
+ {v:'1.7.0',d:'2026-12-02',t:['Pestañas nuevas en el borde derecho: «Nueva orden» (empieza en el pallet 1) y «Completar» (órdenes pendientes); «Recibir» ahora es solo para insumos y tarimas', 'Nueva orden: PO, lote y total de pallets; elige 1 a 5 tarimas iniciales y queda lista para continuar (ej. 4/120)', 'Completar: toca la orden pendiente, los datos se heredan solos; botones +1 a +5 y opción de pallet parcial con sus cajas', 'La orden se cierra sola al llegar al total y desaparece de Completar; el avance queda guardado y se puede deshacer']},
+ {v:'1.6.0',d:'2026-12-02',t:['Alta de pallets sin teclado: Tequila o Jarabe con botones; país, cliente, tipo y tamaño en listas; el código del ítem se genera solo', 'PO, lote y número de tarimas (1 a 5) con selección rápida', 'Quitar pallet, Cambiar cantidad y ✏ Corregir datos piden la contraseña del propio usuario (Operador de piso); el historial anota quién autorizó y qué cambió', 'Destino de traslado/embarque y selección por rango ahora son listas; los folios se generan solos']},
  {v:'1.5.2',d:'2026-12-02',t:['Espacios libres: columnas de derecha a izquierda (A junto al pasillo de trabajo)']},
  {v:'1.5.1',d:'2026-12-01',t:['Espacios libres: abrir fila ya se ve bien','Buscador: solo Ver en 3D y luego pregunta para bajar a piso']},
  {v:'1.5.0',d:'2026-12-01',t:['PO y «Pallet N de M» en producto terminado','Bajar a piso por rango ascendente con brillo en 3D y confirmación física','Trabajar pallets: animación de fleje y emplaye con SKIP','Insumos: lote consecutivo sugerido y surtido a granel a Envasado']},
@@ -202,6 +207,8 @@ $('bInst').onclick=async()=>{
  if(defer){defer.prompt();try{await defer.userChoice}catch(e){}defer=null;return}
  if(ios)dIos.showModal();else dGen.showModal()};
 if(standalone){$('bInst').textContent='✅ Ya está instalada';$('nInst').textContent='Estás usando la aplicación instalada.'}
+/*Descarga directa: se genera el archivo y el navegador lo guarda al instante (sin menús)*/
+$('bFile').onclick=async()=>{const t=$('nInst'),btn=$('bFile');btn.disabled=true;try{const r=await fetch('index.html?d='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const bl=new Blob([await r.text()],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='Almacen3D.html';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);t.textContent='✅ Descargando Almacen3D.html. Quedará en la carpeta Descargas.'}catch(e){t.textContent='No se pudo descargar. Revisa la conexión e inténtalo de nuevo.'}btn.disabled=false};
 /*El botón APK solo se muestra si el archivo existe en el servidor*/
 $('bApk').classList.add('hid');
 fetch('Almacen3D.apk',{method:'HEAD'}).then(r=>{if(r.ok&&!/text\/html/.test(r.headers.get('content-type')||''))$('bApk').classList.remove('hid')}).catch(()=>{});

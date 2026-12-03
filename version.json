@@ -1,7 +1,8 @@
 {
- "version": "1.5.2",
- "fecha": "2026-12-02",
+ "version": "1.8.1",
+ "fecha": "2026-12-03",
  "cambios": [
-  "Espacios libres: la tabla de columnas ahora va de derecha a izquierda (A a la derecha, junto al pasillo de trabajo), igual que los racks en 3D"
+  "Seguridad de la nube: cada equipo entra a Firebase con una cuenta de correo y contraseña del negocio (se captura una vez en Nube y licencia > Cuenta de la nube); con las reglas nuevas, quien solo tenga la configuración pública ya no puede leer ni escribir datos",
+  "Si la contraseña de la cuenta es incorrecta, la app avisa y no cae al acceso anónimo"
  ]
 }
